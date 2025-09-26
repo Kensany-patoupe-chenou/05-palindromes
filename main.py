@@ -3,6 +3,7 @@
 Le module determine si les mots dans la liste sont des palindromes
 '''
 import unicodedata
+import re
 
 def ispalindrome(p):
     '''
@@ -15,10 +16,14 @@ def ispalindrome(p):
         un booléen indicant que 'p' est un palindrome
     '''
     # Nettoyer les phrases complexes en phrases simples
-    # Normaliser les phrases pour retirer les accent
+    # Retirer les accent
     normalized=unicodedata.normalize('NFD',p)
-    p=''
-    return p==p[::-1]
+    clean= ''.join(
+        c.lower() for c in normalized
+        if unicodedata.category(c) != 'Mn' and (c.isalnum() or c.isspace())
+        )
+    clean = re.sub(r'\s+', '', clean)
+    return clean==clean[::-1]
 
 #### Fonction principale
 def main():
